@@ -88,3 +88,11 @@ test("event delivery passes an isolated bounded payload", async () => {
   assert.equal(sent.mutations[0].value, "mutated-by-transport");
   assert.equal(emitter.getPending(), null);
 });
+
+test("the package name leads to the same functions as the file", async () => {
+  const [byName, byFile] = await Promise.all([
+    import("@mediasfu/custom-ui-recording-scene"),
+    import("../src/index.mjs"),
+  ]);
+  assert.deepEqual({ ...byName }, { ...byFile });
+});

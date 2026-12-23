@@ -9,10 +9,18 @@
     "node": ">=18"
   },
   "exports": {
-    ".": "./src/index.mjs"
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
   },
   "scripts": {
-    "check": "node --check src/index.mjs && node --check examples/react/emit-scene.mjs && node -e \"JSON.parse(require('fs').readFileSync('scene-manifest.schema.json','utf8')); console.log('scene-manifest.schema.json parsed')\"",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

@@ -8,10 +8,11 @@ Describe your call or classroom screen once, as a short JSON scene, and get a re
 
 ## What you get
 
-- **A checker for scenes** in plain JavaScript, with nothing to install. Mistakes are refused with a clear message.
+- **A checker for scenes,** written in TypeScript and ready to use from JavaScript, with nothing to install. Mistakes are refused with a clear message.
+- **Types for everything:** your editor knows every layer, colour and change.
 - **A JSON schema** for your editor and your backend.
 - **A sender for changes during the call,** such as a muted microphone or a new title. It repeats a lost change without applying it twice.
-- **Examples** for JavaScript and React, and for Flutter.
+- **Examples** for React, and for Flutter.
 
 ## Quick start
 
@@ -25,12 +26,14 @@ npm test
 
 You should see all tests pass. Then make your first scene, in a file next to `package.json`:
 
-```js
-import { createFamiliarCallScene, validateSceneManifest } from "./src/index.mjs";
+```ts
+import { createFamiliarCallScene, validateSceneManifest, type CustomUiRecording } from "./src/index.mjs";
 
 const scene = validateSceneManifest(createFamiliarCallScene());
-const customUiRecording = { enabled: true, scene };
+const customUiRecording: CustomUiRecording = { enabled: true, scene };
 ```
+
+In plain JavaScript it is the same without `type CustomUiRecording` and `: CustomUiRecording`.
 
 Send `customUiRecording` to your own backend, and let it start the recording.
 
@@ -50,7 +53,7 @@ A scene has a canvas, up to 16 video sources (`remote-camera`, `local-camera`, `
 
 During the call you can change four things: `visible`, `content` (text), `fill` and `opacity` (shapes).
 
-```js
+```ts
 import { createSceneEventEmitter } from "./src/index.mjs";
 
 const scene = createSceneEventEmitter({ send: sendToYourBackend });
@@ -63,9 +66,10 @@ If you don't know whether a change arrived, call `scene.retryPending()`.
 
 | File | For |
 | --- | --- |
-| [`src/index.mjs`](src/index.mjs) | Checker, sample scene, sender |
+| [`src/index.mjs`](src/index.mjs) | Checker, sample scene, sender. Import this one; its types come along |
+| [`src/index.mts`](src/index.mts) | The TypeScript source. After a change: `npm install`, then `npm run build` |
 | [`scene-manifest.schema.json`](scene-manifest.schema.json) | The exact format |
-| [`examples/react/emit-scene.mjs`](examples/react/emit-scene.mjs) | JavaScript and React |
+| [`examples/react/emit-scene.ts`](examples/react/emit-scene.ts) | React |
 | [`examples/flutter/emit_scene.dart`](examples/flutter/emit_scene.dart) | Flutter |
 
 ## Before you go live
